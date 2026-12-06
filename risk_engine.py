@@ -3,6 +3,7 @@ from dataclasses import dataclass, replace
 from datetime import date
 import csv
 from liquidity_risk import components
+from irrbb import positions, delta_nii, eve
 
 @dataclass(frozen=True)
 class Bank:
@@ -57,7 +58,7 @@ def simulate(s, recovery=False, initial=Bank(), credit_model=None):
     if credit_model is not None:
         c=credit_model(0,initial.usd,initial.eur)
         initial=replace(initial,allowance=c["ecl"],npl=c["npl"],largest_exposure=c["largest"])
-    b=initial; rows=[dict(quarter=0,**metrics(b),pnl=0,fx_pnl=0,credit_loss=0,nii=0,funding=0,injection=0,liquidity_gap=0)]
+    b=initial; rows=[dict(quarter=0,**metrics(b),pnl=0,fx_pnl=0,credit_loss=0,nii=0,funding=0,injection=0,liquidity_gap=0,delta_nii=0,delta_eve=0)]
     for q in range(1,5):
         usd=initial.usd*(1+s.fx*q/4); eur=initial.eur*(1+s.fx*q/4)
         fx_pnl=(b.loans_usd-b.deposits_usd)*(usd-b.usd)
@@ -69,8 +70,11 @@ def simulate(s, recovery=False, initial=Bank(), credit_model=None):
             credit_loss=credit["ecl"]-b.allowance
         property_loss=s.property_loss/4
         rate=s.rate_bp/10000
-        # Stylised annual repricing gap: 250m assets vs 650m liabilities.
-        nii=12+(250-650)*rate/4
+        # Incremental NII on opening-quarter balances; EVE is diagnostic only.
+        ps=positions(b)
+        dni=delta_nii(ps, "Parallel up", s.rate_bp, (q-1)/4, q/4)
+        deve=eve(ps,"Parallel up",s.rate_bp)-eve(ps)
+        nii=12+dni
         funding=120 if recovery and q==1 else 0
         injection=150 if recovery and q==2 else 0
         funding_cost=(120*.13/4 if recovery else 0)
@@ -90,7 +94,7 @@ def simulate(s, recovery=False, initial=Bank(), credit_model=None):
             n=replace(n,npl=credit["npl"],largest_exposure=credit["largest"])
         pnl=fx_pnl-credit_loss-property_loss+cash_income
         if abs(n.equity-b.equity-pnl-injection)>1e-7: raise AssertionError('Equity bridge failed')
-        rows.append(dict(quarter=q,**metrics(n),pnl=pnl,fx_pnl=fx_pnl,credit_loss=credit_loss,nii=nii,funding=funding,injection=injection,liquidity_gap=gap)); b=n
+        rows.append(dict(quarter=q,**metrics(n),pnl=pnl,fx_pnl=fx_pnl,credit_loss=credit_loss,nii=nii,funding=funding,injection=injection,liquidity_gap=gap,delta_nii=dni,delta_eve=deve)); b=n
     return rows
 
 if __name__=='__main__':
