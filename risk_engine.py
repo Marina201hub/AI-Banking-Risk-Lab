@@ -2,6 +2,7 @@
 from dataclasses import dataclass, replace
 from datetime import date
 import csv
+from liquidity_risk import components
 
 @dataclass(frozen=True)
 class Bank:
@@ -49,7 +50,8 @@ def metrics(b):
     asf=max(0,b.equity)+.85*(b.deposits_uah+b.deposits_usd*b.usd)+.5*b.wholesale
     rsf=.85*max(0,b.loans_uah+b.loans_usd*b.usd-b.allowance)+.15*b.securities+b.other_assets
     required=max(250,.10*b.rwa)
-    return dict(assets=b.assets,liabilities=b.liabilities,equity=b.equity,capital=b.capital,rwa=b.rwa,car=100*b.capital/b.rwa,capital_gap=max(0,required-b.capital),lcr_proxy=100*hqla/(outflow-inflow),nsfr_proxy=100*asf/rsf,leverage_proxy=100*b.capital/b.assets,concentration_proxy=100*b.largest_exposure/b.capital if b.capital>0 else None,npl_proxy=100*b.npl/(b.loans_uah+b.loans_usd*b.usd),cash=b.cash,usd=b.usd,eur=b.eur)
+    detail=components(b.cash,b.securities,b.loans_uah,b.loans_usd*b.usd,b.deposits_uah,b.deposits_usd*b.usd,b.wholesale,b.equity,b.allowance,b.other_assets,b.npl)
+    return dict(**detail,assets=b.assets,liabilities=b.liabilities,equity=b.equity,capital=b.capital,rwa=b.rwa,car=100*b.capital/b.rwa,capital_gap=max(0,required-b.capital),lcr_proxy=100*hqla/(outflow-inflow),nsfr_proxy=100*asf/rsf,leverage_proxy=100*b.capital/b.assets,concentration_proxy=100*b.largest_exposure/b.capital if b.capital>0 else None,npl_proxy=100*b.npl/(b.loans_uah+b.loans_usd*b.usd),cash=b.cash,usd=b.usd,eur=b.eur)
 
 def simulate(s, recovery=False, initial=Bank(), credit_model=None):
     if credit_model is not None:
