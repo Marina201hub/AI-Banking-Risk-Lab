@@ -4,6 +4,7 @@ from datetime import date
 import csv
 from liquidity_risk import components
 from irrbb import positions, delta_nii, eve
+from recovery_planning import STANDARD, Plan
 
 @dataclass(frozen=True)
 class Bank:
@@ -54,7 +55,8 @@ def metrics(b):
     detail=components(b.cash,b.securities,b.loans_uah,b.loans_usd*b.usd,b.deposits_uah,b.deposits_usd*b.usd,b.wholesale,b.equity,b.allowance,b.other_assets,b.npl)
     return dict(**detail,assets=b.assets,liabilities=b.liabilities,equity=b.equity,capital=b.capital,rwa=b.rwa,car=100*b.capital/b.rwa,capital_gap=max(0,required-b.capital),lcr_proxy=100*hqla/(outflow-inflow),nsfr_proxy=100*asf/rsf,leverage_proxy=100*b.capital/b.assets,concentration_proxy=100*b.largest_exposure/b.capital if b.capital>0 else None,npl_proxy=100*b.npl/(b.loans_uah+b.loans_usd*b.usd),cash=b.cash,usd=b.usd,eur=b.eur)
 
-def simulate(s, recovery=False, initial=Bank(), credit_model=None):
+def simulate(s, recovery=False, initial=Bank(), credit_model=None, plan=None):
+    plan = plan if plan is not None else (STANDARD if recovery else Plan())
     if credit_model is not None:
         c=credit_model(0,initial.usd,initial.eur)
         initial=replace(initial,allowance=c["ecl"],npl=c["npl"],largest_exposure=c["largest"])
@@ -75,10 +77,8 @@ def simulate(s, recovery=False, initial=Bank(), credit_model=None):
         dni=delta_nii(ps, "Parallel up", s.rate_bp, (q-1)/4, q/4)
         deve=eve(ps,"Parallel up",s.rate_bp)-eve(ps)
         nii=12+dni
-        funding=120 if recovery and q==1 else 0
-        injection=150 if recovery and q==2 else 0
-        funding_cost=(120*.13/4 if recovery else 0)
-        operating=7 if recovery and q>=2 else 9
+        funding,injection,funding_cost,savings=plan.at(q)
+        operating=9-savings
         cash_income=nii-operating-funding_cost
         out_u=initial.deposits_uah*s.runoff/4
         out_fx=initial.deposits_usd*s.runoff/4

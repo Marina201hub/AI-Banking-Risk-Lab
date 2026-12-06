@@ -2,107 +2,46 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-Early%20Development-orange)
-![Domain](https://img.shields.io/badge/Domain-FinTech%20%7C%20RegTech-purple)
+![Status](https://img.shields.io/badge/Status-Research%20Prototype-orange)
 
-## Project Overview
+An independent open-source research project focused on banking risk management, financial stress testing and recovery planning. Current development milestone: **v0.6.0**.
 
-AI Banking Risk Lab is an independent open-source research
-and development initiative focused on banking risk management,
-financial modeling, stress testing, and artificial intelligence.
+## Quick start
 
-The project aims to bridge traditional quantitative risk
-management methodologies with modern AI technologies.
+Python 3.10+ is sufficient for the current calculation engine; no external libraries are required.
 
-## Project Objectives
+```sh
+python -m unittest discover -v
+python recovery_planning.py
+```
 
-- Develop transparent and reproducible financial risk models.
-- Automate banking stress testing and scenario analysis.
-- Explore AI-assisted regulatory analysis.
-- Improve financial risk analytics and visualization.
-- Support financial risk professionals, researchers, and students.
+The recovery demonstration generates quarterly and terminal results in CSV format. Use the latest recovery outputs for recovery analysis; earlier version CSVs are historical snapshots.
 
-## Development Roadmap
+## Modules
 
-| Module | Description | Status |
+| Module | Development status | Documentation |
 |---|---|---|
-| Capital Risk | Capital adequacy and stress testing | Planned |
-| Credit Risk | PD, LGD, EAD and expected credit losses | Planned |
-| Liquidity Risk | LCR, NSFR and liquidity stress testing | Planned |
-| IRRBB | NII and EVE sensitivity analysis | Planned |
-| Market Risk | FX risk, VaR and sensitivity analysis | Planned |
-| Recovery Planning | Stress scenarios and recovery options | Planned |
-| AI Analytics | LLM-assisted financial and regulatory analysis | Planned |
-| Risk Dashboard | Interactive financial risk visualization | Planned |
+| Capital and quarterly balance engine | Prototype | [Core](CORE_README.md) |
+| Credit risk and ECL | Prototype | [Credit](CREDIT_README.md) |
+| Liquidity risk | Prototype | [Liquidity](LIQUIDITY_README.md) |
+| IRRBB: GAP, NII, EVE | Prototype | [IRRBB](IRRBB_README.md) |
+| Recovery planning and indicators | Prototype | [Recovery](RECOVERY_README.md) |
+| Dedicated FX API and EUR balance integration | Planned | — |
+| Regulatory calibration and public data import | Planned | — |
+| Interactive dashboard and AI-assisted analysis | Planned | — |
 
-## Stress Testing Framework
+## Research scope
 
-The planned framework will support three types of scenarios:
+The framework compares baseline, idiosyncratic, market-wide and combined stress scenarios over four quarters. It models synthetic credit losses, FX revaluation, interest-rate sensitivity, liquidity and capital. Recovery analysis compares paths with and without configurable measures, tracks indicator zones and reports residual shortfalls. It does not establish regulatory overall recovery capacity or verify feasibility of recovery actions.
 
-- Idiosyncratic stress scenario
-- Market-wide stress scenario
-- Combined severe stress scenario
+## Author and data policy
 
-The models will evaluate the potential impact of adverse
-economic conditions on capital, liquidity, profitability,
-credit quality and financial resilience.
+Independent project by Marina Bogdanenko, Ukraine, a banking risk management professional with academic research experience in Python-based financial risk stress testing. All current model inputs are synthetic. No confidential bank or customer data or proprietary institutional models are included. Public data calibration is planned, not implemented.
 
-## Technology Stack
+## Validation and limitations
 
-- Python
-- NumPy
-- pandas
-- SciPy
-- scikit-learn
-- Plotly
-- Streamlit
-- Large Language Models and AI APIs
+32 automated unit tests passed locally for the v0.6.0 development update. This is an educational research prototype, not a regulatory reporting calculator, official bank forecast or substitute for independent model validation. See module documentation for assumptions and limitations.
 
-## AI Integration
+## History and license
 
-The project plans to explore advanced AI reasoning and
-coding capabilities for:
-
-- Financial model development and validation
-- Regulatory document analysis
-- Automated scenario generation
-- Financial risk interpretation
-- Research and technical documentation
-
-## About the Author
-
-Marina Bogdanenko, Ukraine.
-
-Banking risk management professional with a Master's degree
-and academic research experience in regression modeling
-and Python-based stress testing of significant banking risks.
-
-Professional interests include financial risk management,
-capital adequacy, liquidity risk, credit risk, stress testing,
-recovery planning and artificial intelligence.
-
-## Data Privacy and Confidentiality
-
-This is an independent personal research project.
-
-All models and examples will use synthetic financial data
-or publicly available information.
-
-No confidential banking information, customer data or
-proprietary institutional models will be published.
-
-## Disclaimer
-
-This project is intended for research and educational
-purposes. It is not a certified regulatory calculation
-system or a substitute for professional model validation.
-
-## License
-
-MIT License.
-
----
-
-Developed in Ukraine.
-
-Combining banking risk expertise with artificial intelligence.
+See [CHANGELOG.md](CHANGELOG.md). Licensed under [MIT](LICENSE).

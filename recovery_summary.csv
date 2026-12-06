@@ -1,0 +1,5 @@
+scenario,quarter,capital_before,capital_after,capital_uplift,car_uplift_pp,capital_gap,lcr_gap_all,lcr_gap_fx,stable_funding_gap,capital_zone,car_zone,lcr_all_zone,lcr_fx_zone,nsfr_zone,overall_zone,all_minima_met,first_red_quarter,all_quarters_met,total_injection,total_funding
+Baseline,4,270.15400859464125,270.15400859464125,0.0,0.0,0,0,0,0,Yellow,Green,Green,Green,Green,Yellow,True,,True,0,0
+Idiosyncratic,4,174.6668076171236,314.1940291014989,139.52722148437533,7.297832126941286,0,0,0,0,Green,Green,Green,Green,Green,Green,True,1,False,150,120
+Market-wide,4,-87.33351944448668,49.466480555513044,136.79999999999973,7.944948796742702,200.53351944448696,0,0,0,Red,Red,Green,Green,Green,Red,False,1,False,150,120
+Combined,4,-382.216878748161,-245.58719222472337,136.6296865234376,10.20775954771657,495.58719222472337,0,27.719735421120816,0,Red,Red,Green,Red,Green,Red,False,1,False,150,120
