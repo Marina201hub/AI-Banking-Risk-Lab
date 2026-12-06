@@ -1,4 +1,33 @@
 # AI Banking Risk Lab
+## Live Demo
+
+🚀 **[Launch AI Banking Risk Lab](https://ai-banking-risk-lab.streamlit.app)**
+
+An interactive open-source Python platform for banking
+risk management, stress testing and recovery planning.
+
+### Key Features
+
+- Integrated quarterly stress testing
+- Capital adequacy and credit risk analysis
+- FX risk, LCR and NSFR modeling
+- IRRBB: Repricing GAP, NII and EVE
+- Recovery planning and early warning indicators
+- Interactive dashboards and CSV export
+
+### AI Integration Roadmap
+
+Planned integration with xAI Grok API for:
+
+- AI-assisted financial risk analysis
+- Stress testing interpretation
+- Recovery planning recommendations
+- Regulatory analysis and model validation
+
+The current version (v0.7.0) uses a deterministic
+Python risk engine. Grok integration is planned
+for the next development stage.
+
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
@@ -50,7 +79,14 @@ Independent project by Marina Bogdanenko, Ukraine, a banking risk management pro
 
 ## Validation and limitations
 
-36 automated unit tests passed locally for the v0.7.0 development update. The Streamlit interface was syntax checked but not executed locally. This is an educational research prototype, not a regulatory reporting calculator, official bank forecast or substitute for independent model validation. See module documentation for assumptions and limitations.
+36 automated unit tests passed locally for the v0.7.0 development update.
+
+The Streamlit dashboard has been successfully tested locally and deployed to Streamlit Community Cloud. Public access, interactive scenario controls, charts and CSV exports have been verified.
+
+This is an educational research prototype using synthetic data, not a regulatory reporting calculator, official bank forecast or substitute for independent model validation.
+
+See module documentation for assumptions and limitations.
+
 
 ## History and license
 
