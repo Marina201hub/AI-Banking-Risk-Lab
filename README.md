@@ -14,6 +14,23 @@ risk management, stress testing and recovery planning.
 - IRRBB: Repricing GAP, NII and EVE
 - Recovery planning and early warning indicators
 - Interactive dashboards and CSV export
+## Dashboard Screenshots
+
+### Integrated Stress Testing
+
+![Stress Testing Dashboard](overview.png)
+
+### Interest Rate Risk (IRRBB)
+
+![IRRBB and Repricing GAP](irrbb.png)
+
+### Recovery Planning
+
+![Recovery Planning Dashboard](recovery.png)
+
+All screenshots demonstrate the research prototype
+using synthetic banking data.
+
 
 ### AI Integration Roadmap
 
