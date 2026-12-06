@@ -51,7 +51,10 @@ def metrics(b):
     required=max(250,.10*b.rwa)
     return dict(assets=b.assets,liabilities=b.liabilities,equity=b.equity,capital=b.capital,rwa=b.rwa,car=100*b.capital/b.rwa,capital_gap=max(0,required-b.capital),lcr_proxy=100*hqla/(outflow-inflow),nsfr_proxy=100*asf/rsf,leverage_proxy=100*b.capital/b.assets,concentration_proxy=100*b.largest_exposure/b.capital if b.capital>0 else None,npl_proxy=100*b.npl/(b.loans_uah+b.loans_usd*b.usd),cash=b.cash,usd=b.usd,eur=b.eur)
 
-def simulate(s, recovery=False, initial=Bank()):
+def simulate(s, recovery=False, initial=Bank(), credit_model=None):
+    if credit_model is not None:
+        c=credit_model(0,initial.usd,initial.eur)
+        initial=replace(initial,allowance=c["ecl"],npl=c["npl"],largest_exposure=c["largest"])
     b=initial; rows=[dict(quarter=0,**metrics(b),pnl=0,fx_pnl=0,credit_loss=0,nii=0,funding=0,injection=0,liquidity_gap=0)]
     for q in range(1,5):
         usd=initial.usd*(1+s.fx*q/4); eur=initial.eur*(1+s.fx*q/4)
@@ -59,6 +62,9 @@ def simulate(s, recovery=False, initial=Bank()):
         # Default losses are incremental allowances on a separate synthetic cohort.
         performing=max(0,b.loans_uah+b.loans_usd*usd-b.npl-160)
         credit_loss=performing*s.pd_add*s.lgd/4+s.default_loss/4
+        credit = credit_model(q,usd,eur) if credit_model is not None else None
+        if credit is not None:
+            credit_loss=credit["ecl"]-b.allowance
         property_loss=s.property_loss/4
         rate=s.rate_bp/10000
         # Stylised annual repricing gap: 250m assets vs 650m liabilities.
@@ -78,6 +84,8 @@ def simulate(s, recovery=False, initial=Bank()):
         gap=max(0,-cash)
         if gap: raise ValueError('Unfunded cash shortfall: scenario exceeds model funding capacity')
         n=replace(b,cash=cash,securities=securities,usd=usd,eur=eur,allowance=b.allowance+credit_loss,other_assets=b.other_assets-property_loss,deposits_uah=b.deposits_uah-out_u,deposits_usd=b.deposits_usd-out_fx,wholesale=b.wholesale-out_w+funding,npl=b.npl+performing*s.pd_add/4+(80/4 if s.default_loss else 0))
+        if credit is not None:
+            n=replace(n,npl=credit["npl"],largest_exposure=credit["largest"])
         pnl=fx_pnl-credit_loss-property_loss+cash_income
         if abs(n.equity-b.equity-pnl-injection)>1e-7: raise AssertionError('Equity bridge failed')
         rows.append(dict(quarter=q,**metrics(n),pnl=pnl,fx_pnl=fx_pnl,credit_loss=credit_loss,nii=nii,funding=funding,injection=injection,liquidity_gap=gap)); b=n
