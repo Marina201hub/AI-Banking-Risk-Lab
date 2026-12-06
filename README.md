@@ -4,7 +4,7 @@
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/Status-Research%20Prototype-orange)
 
-An independent open-source research project focused on banking risk management, financial stress testing and recovery planning. Current development milestone: **v0.6.0**.
+An independent open-source research project focused on banking risk management, financial stress testing and recovery planning. Current development milestone: **v0.7.0**.
 
 ## Quick start
 
@@ -17,6 +17,15 @@ python recovery_planning.py
 
 The recovery demonstration generates quarterly and terminal results in CSV format. Use the latest recovery outputs for recovery analysis; earlier version CSVs are historical snapshots.
 
+## Interactive dashboard
+
+```sh
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The dashboard calls the integrated engine directly. Adjust the scenario and recovery actions, inspect risk indicators and export CSV results.
+
 ## Modules
 
 | Module | Development status | Documentation |
@@ -28,7 +37,8 @@ The recovery demonstration generates quarterly and terminal results in CSV forma
 | Recovery planning and indicators | Prototype | [Recovery](RECOVERY_README.md) |
 | Dedicated FX API and EUR balance integration | Planned | — |
 | Regulatory calibration and public data import | Planned | — |
-| Interactive dashboard and AI-assisted analysis | Planned | — |
+| Interactive dashboard | Prototype | `app.py` |
+| AI-assisted analysis | Planned | — |
 
 ## Research scope
 
@@ -40,7 +50,7 @@ Independent project by Marina Bogdanenko, Ukraine, a banking risk management pro
 
 ## Validation and limitations
 
-32 automated unit tests passed locally for the v0.6.0 development update. This is an educational research prototype, not a regulatory reporting calculator, official bank forecast or substitute for independent model validation. See module documentation for assumptions and limitations.
+36 automated unit tests passed locally for the v0.7.0 development update. The Streamlit interface was syntax checked but not executed locally. This is an educational research prototype, not a regulatory reporting calculator, official bank forecast or substitute for independent model validation. See module documentation for assumptions and limitations.
 
 ## History and license
 

@@ -2,6 +2,10 @@
 
 All versions are educational development milestones, not certified regulatory releases.
 
+## v0.7.0 — Interactive Dashboard
+- Streamlit scenario controls, recovery comparison, risk tabs and CSV downloads.
+- Four adapter tests; 36 total tests passed locally. UI runtime verification pending.
+
 ## v0.6.0 — Recovery Planning
 - Configurable quarterly funding, capital injections and operating savings.
 - Illustrative early-warning indicators, residual gaps and recovery impact comparisons.
